@@ -1,6 +1,6 @@
 import json
 from os.path import dirname, abspath, join
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -29,6 +29,11 @@ def root():
 @app.get('/countries')
 def countries():
     return list(data.keys())
+
+
+@app.get('/countries/{country}/cities')
+def country_cities(country: str):
+    return list(data[country].keys())
 
 
 @app.get('/countries/{country}/{city}/{month}')

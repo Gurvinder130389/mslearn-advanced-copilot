@@ -57,9 +57,41 @@ During this step we will be using an agent (workspace) to write the project docu
 Finally, verify the new endpoint is working by trying it out by going to the `/docs` endpoint and confirming that the endpoint shows up.
 
 
-🚀 Congratulations, through the exercise, you haven't only used copilot to generate code but also done it in an interactive and fun way! You can use GitHub Copilot to not only generate code, but write documentation, test your applications and more.
+# 🚀 Congratulations, through the exercise, you haven't only used copilot to generate code but also done it in an interactive and fun way! You can use GitHub Copilot to not only generate code, but write documentation, test your applications and more.
 
+## Getting Started
 
+Follow these steps to run the project locally and run the tests.
+
+- **Python:**: Python 3.8+
+- **Create and activate a virtual environment:**
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+- **Install dependencies:**
+
+```bash
+pip install -r requirements.txt
+```
+
+- **Run the application (development):**
+
+```bash
+uvicorn main:app --reload
+```
+
+Open the API docs at http://127.0.0.1:8000/docs to explore the endpoints.
+
+- **Run tests:**
+
+```bash
+PYTHONPATH=. pytest -q
+# or run the Spain-specific test:
+PYTHONPATH=. pytest tests/test_countries.py -q
+```
 
 # Legal Notices
 
